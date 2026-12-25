@@ -67,6 +67,17 @@ training; at most 256 cells per drug, dose, line and plate (128 if one run takes
 GPU hours); tuning on one fold only, eight trials, reused on the other folds. Controls of the test
 plate used and not used, both reported.
 
+**Amendment, 24 December 2026, before any model was trained.** The eight-trial tuning is dropped.
+Every run instead uses `model=tahoe_best`, the configuration Arc Institute ships with State for
+Tahoe-100M (hidden dimension 1440, four encoder and four decoder layers, cell sets of 512, energy
+loss), with the package's own training defaults (batch 16, learning rate 1e-4, weight decay 5e-4).
+Reason: a configuration the model's authors published for this dataset is better evidence of
+State's capability than a search of ours, and it cannot be answered with "the predictor was tuned
+badly". The change favours the predictor whose score H1 and H2 test, so any fall it still shows is
+a lower bound. Nothing else in this registration changes; the splits, the statistic, the target and
+theta = 0.136 all stand. No model had been trained when this was written: the runs before it were
+timing measurements of at most 300 steps, whose outputs were wall-clock seconds and no score.
+
 ## Not covered, stated in advance
 
 The seed-to-seed variation of a trained model. State is run with several seeds and the spread is
